@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane fx:id="mainPane" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #006666;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLADOR.ControladorCargaSistema">
+    <children>
+        <Label fx:id="titleLabel" layoutX="44.0" layoutY="38.0" text="AUTO EXPRESS" textFill="WHITE">
+            <font>
+                <Font name="Arial Black" size="36.0" />
+            </font>
+        </Label>
+      
+        <ImageView fx:id="iconLogo" fitHeight="229.0" fitWidth="237.0" layoutX="174.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@logo.png" />
+            </image>
+        </ImageView>
+      
+        <Label fx:id="subtitleLabel" layoutX="174.0" layoutY="235.0" text="Sistema de gestion de inventario" textFill="WHITE">
+            <font>
+                <Font name="Arial Black" size="14.0" />
+            </font>
+        </Label>
+      
+        <Label fx:id="loadingLabel" layoutX="221.0" layoutY="274.0" text="Cargando sistema..." textFill="WHITE">
+            <font>
+                <Font name="Arial Black" size="14.0" />
+            </font>
+        </Label>
+      
+        <ProgressBar fx:id="progressBar" layoutX="150.0" layoutY="323.0" prefHeight="20.0" prefWidth="300.0" progress="0.0" style="-fx-accent: #009999; -fx-control-inner-background: #004d4d;" />
+    </children>
+</Pane>

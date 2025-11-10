@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: #006666;" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLADOR.ControladorAgregarVehiculo">
+
+   <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 25; -fx-background-color: white; -fx-background-radius: 10;">
+
+      <!-- Título -->
+      <Label style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #006666;" text="NUEVO VEHÍCULO" />
+
+      <!-- Contenedor de campos -->
+      <VBox prefWidth="550" spacing="12">
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Placa:" />
+            <TextField fx:id="txtPlaca" promptText="Ej: ABC123" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Marca:" />
+            <TextField fx:id="txtMarca" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Modelo:" wrapText="true" />
+            <TextField fx:id="txtModelo" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Año:" />
+            <TextField fx:id="txtAnio" promptText="Ej: 2023" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Color:" />
+            <TextField fx:id="txtColor" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Precio Compra:" />
+            <TextField fx:id="txtPrecioCompra" promptText="Ej: 50000000" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Precio Venta:" />
+            <TextField fx:id="txtPrecioVenta" promptText="Ej: 60000000" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Kilometraje:" />
+            <TextField fx:id="txtKilometraje" promptText="Ej: 15000" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Estado:" />
+            <ComboBox fx:id="cmbEstado" prefWidth="300" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: CENTER_RIGHT;" text="Ruta Imagen:" />
+            <HBox spacing="10" HBox.hgrow="ALWAYS">
+               <TextField fx:id="txtRutaImagen" promptText="Ruta de la imagen..." HBox.hgrow="ALWAYS" />
+               <Button onAction="#seleccionarImagen" style="-fx-background-color: #4682b4; -fx-text-fill: white;" text="📁" />
+            </HBox>
+         </HBox>
+
+         <HBox alignment="TOP_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: TOP_RIGHT;" text="Descripción:" />
+            <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Descripción del vehículo..." wrapText="true" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <HBox alignment="TOP_LEFT" spacing="15">
+            <Label style="-fx-font-weight: bold; -fx-pref-width: 150; -fx-alignment: TOP_RIGHT;" text="Notas:" />
+            <TextArea fx:id="txtNotas" prefRowCount="2" promptText="Notas adicionales..." wrapText="true" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+      </VBox>
+
+      <!-- Botones -->
+      <HBox alignment="CENTER" spacing="25" style="-fx-padding: 20 0 0 0;">
+         <Button onAction="#guardarVehiculo" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 180; -fx-pref-height: 35;" text="💾 Guardar Vehículo" />
+
+         <Button onAction="#limpiarCampos" style="-fx-background-color: #ffa500; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 150; -fx-pref-height: 35;" text="🗑️ Limpiar Campos" />
+
+         <Button onAction="#cancelar" style="-fx-background-color: #b23b3b; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-pref-width: 120; -fx-pref-height: 35;" text="❌ Cancelar" />
+      </HBox>
+
+   </VBox>
+</ScrollPane>

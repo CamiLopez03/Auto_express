@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="495.0" prefWidth="1224.0" style="-fx-background-color: #006666;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLADOR.ControladorPrincipal">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <!-- Barra superior con título y controles de búsqueda -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label fx:id="tituloLabel" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18;" text="INVENTARIO DE VEHÍCULOS" />
+                
+                <Region HBox.hgrow="ALWAYS" />
+                
+                <ComboBox fx:id="comboOrdenar" promptText="Ordenar por..." style="-fx-pref-width: 200;" />
+                
+                <Label style="-fx-text-fill: white;" text="Buscar:" />
+                
+                <TextField fx:id="buscador" onAction="#buscarVehiculos" promptText="Buscar vehículos..." style="-fx-pref-width: 200;" />
+                
+                <Button onAction="#buscarVehiculos" style="-fx-background-color: #666666; -fx-text-fill: white;" text="Buscar" />
+                
+                <Button onAction="#limpiarBusqueda" style="-fx-background-color: #666666; -fx-text-fill: white;" text="Limpiar" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- Tabla de vehículos -->
+        <TableView fx:id="tablaVehiculos" style="-fx-background-color: white;">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="60" text="ID" />
+                <TableColumn fx:id="colPlaca" prefWidth="80" text="PLACA" />
+                <TableColumn fx:id="colMarca" prefWidth="100" text="MARCA" />
+                <TableColumn fx:id="colModelo" prefWidth="100" text="MODELO" />
+                <TableColumn fx:id="colAnio" prefWidth="60" text="AÑO" />
+                <TableColumn fx:id="colPrecioCompra" prefWidth="110" text="PRECIO COMPRA" />
+                <TableColumn fx:id="colPrecioVenta" prefWidth="110" text="PRECIO VENTA" />
+                <TableColumn fx:id="colKilometraje" prefWidth="100" text="KILOMETRAJE" />
+                <TableColumn fx:id="colEstado" prefWidth="80" text="ESTADO" />
+                <TableColumn fx:id="colColor" prefWidth="80" text="COLOR" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <!-- Barra de botones -->
+        <HBox alignment="CENTER" spacing="20" style="-fx-padding: 10;">
+            <Button onAction="#agregarVehiculo" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 100;" text="AGREGAR" />
+            
+            <Button onAction="#editarVehiculo" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 100;" text="EDITAR" />
+            
+            <Button onAction="#eliminarVehiculo" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 100;" text="ELIMINAR" />
+            
+            <Button onAction="#marcarComoVendido" prefHeight="26.0" prefWidth="163.0" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 150;" text="MARCAR COMO VENDIDO" />
+            
+            <Button onAction="#verDetalles" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 120;" text="VER DETALLES" />
+            
+            <Button onAction="#abrirCatalogo" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 120;" text="CATÁLOGO" />
+            
+            <Button fx:id="btnExportar" onAction="#exportarPDF" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 120;" text="EXPORTAR PDF" />
+         <Button onAction="#abrirReportes" style="-fx-background-color: #666666; -fx-text-fill: white; -fx-pref-width: 100;" text="VER REPORTES" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

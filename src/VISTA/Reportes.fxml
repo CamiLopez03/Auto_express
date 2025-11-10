@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20" style="-fx-background-color: #f8f9fa;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLADOR.ControladorReportes">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <!-- Encabezado -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="5">
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="REPORTES Y ESTADISTICAS" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;" text="Analisis completo del inventario y ventas" />
+        </VBox>
+        
+        <Region HBox.hgrow="ALWAYS" />
+        
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="btnActualizar" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" text="Actualizar" />
+            <Button fx:id="btnExportar" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="Exportar" />
+            <Button fx:id="btnCerrar" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="Cerrar" />
+        </HBox>
+    </HBox>
+
+    <!-- Filtros -->
+    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 10; -fx-background-color: #e8f4f8; -fx-border-radius: 8;">
+        <Label style="-fx-font-weight: bold;" text="Filtrar por fecha:" />
+        <DatePicker fx:id="datePickerInicio" promptText="Fecha inicio" />
+        <DatePicker fx:id="datePickerFin" promptText="Fecha fin" />
+        <Button fx:id="btnFiltrar" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" text="Aplicar Filtro" />
+        <Button fx:id="btnLimpiarFiltro" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="Limpiar" />
+    </HBox>
+
+    <!-- Estadísticas principales -->
+    <HBox alignment="CENTER" spacing="20">
+        <!-- Tarjeta 1: Valor Inventario -->
+        <VBox prefWidth="200" spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="VALOR INVENTARIO" />
+            <Label fx:id="lblValorInventario" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="0" />            
+            <Label fx:id="lblTotalVehiculos" style="-fx-text-fill: #7f8c8d;" text="0 vehiculos" />
+        </VBox>
+
+        <!-- Tarjeta 2: Utilidades -->
+        <VBox prefWidth="200" spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="UTILIDADES" />
+            <Label fx:id="lblUtilidadTotal" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" text="0" />
+            <Label fx:id="lblPorcentajeUtilidad" style="-fx-text-fill: #7f8c8d;" text="0%" />
+        </VBox>
+
+        <!-- Tarjeta 3: Vehículos Vendidos -->
+        <VBox prefWidth="200" spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="VENDIDOS" />
+            <Label fx:id="lblVendidos" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;" text="0" />
+            <Label fx:id="lblPorcentajeVendidos" style="-fx-text-fill: #7f8c8d;" text="0%" />
+        </VBox>
+
+        <!-- Tarjeta 4: Disponibles -->
+        <VBox prefWidth="200" spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="DISPONIBLES" />
+            <Label fx:id="lblDisponibles" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="0" />
+            <Label fx:id="lblPorcentajeDisponibles" style="-fx-text-fill: #7f8c8d;" text="0%" />
+        </VBox>
+    </HBox>
+
+    <!-- Gráficos -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Gráfico 1: Distribución por Estado -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-weight: bold;" text="DISTRIBUCION POR ESTADO" />
+            <PieChart fx:id="chartEstado" legendSide="RIGHT" HBox.hgrow="ALWAYS" />
+        </VBox>
+
+        <!-- Gráfico 2: Ventas por Mes -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-weight: bold;" text="VENTAS POR MES" />
+            <BarChart fx:id="chartVentasMensuales" HBox.hgrow="ALWAYS" prefHeight="300">
+                <xAxis>
+                    <CategoryAxis label="Meses" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Ventas ($)" />
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Tabla de vehículos más rentables -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="VEHICULOS MAS RENTABLES" />
+        <TableView fx:id="tablaRentables" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn prefWidth="100" text="Marca" />
+                <TableColumn prefWidth="100" text="Modelo" />
+                <TableColumn prefWidth="100" text="Utilidad" />
+                <TableColumn prefWidth="100" text="Porcentaje Utilidad" />
+                <TableColumn prefWidth="80" text="Estado" />
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>
